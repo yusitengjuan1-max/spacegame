@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>宇宙冒険ゲーム</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      overflow: hidden;
+      background: #020510;
+      color: white;
+      font-family: Arial, sans-serif;
+    }
+
+    /* ホーム画面 */
+    #home {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      background:
+        radial-gradient(ellipse at center, #142b54, #020510 75%);
+      z-index: 10;
+    }
+
+    h1 {
+      font-size: clamp(32px, 6vw, 70px);
+      letter-spacing: 5px;
+      text-shadow: 0 0 25px #00aaff;
+      text-align: center;
+    }
+
+    #startButton {
+      margin-top: 40px;
+      padding: 18px 65px;
+      font-size: 24px;
+      color: white;
+      background: transparent;
+      border: 2px solid #00ccff;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    #startButton:hover {
+      background: #00ccff;
+      color: black;
+      box-shadow: 0 0 30px #00ccff;
+    }
+
+    /* ムービー画面 */
+    #movieScreen {
+      position: fixed;
+      inset: 0;
+      display: none;
+      background: black;
+      z-index: 20;
+    }
+
+    #storyMovie {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    #skipButton {
+      position: absolute;
+      right: 25px;
+      bottom: 25px;
+      padding: 12px 25px;
+      background: #111a;
+      border: 1px solid white;
+      border-radius: 8px;
+      color: white;
+      cursor: pointer;
+    }
+
+    /* 試験画面 */
+    #examScreen {
+      position: fixed;
+      inset: 0;
+      display: none;
+      background: #020510;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ホーム画面 -->
+  <div id="home">
+    <h1>SPACE ADVENTURE</h1>
+    <button id="startButton">ゲーム開始</button>
+  </div>
+
+  <!-- あらすじムービー -->
+  <div id="movieScreen">
+    <video id="storyMovie" playsinline preload="metadata">
+      <source src="movie.mp4" type="video/mp4">
+    </video>
+
+    <button id="skipButton">スキップ ▶▶</button>
+  </div>
+
+  <!-- 試験会場 -->
+  <div id="examScreen"></div>
+
+  <script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+  }
+}
+</script>
+
+<script src="home.js"></script>
+</body>
+</html>
